@@ -1,0 +1,32 @@
+# Python 3.11 on Linux. install.sh builds yuguang-li/theseus-ai and torchinterp1d after PyTorch.
+--find-links https://download.pytorch.org/whl/cu118/torch/
+torch==2.5.1+cu118
+setuptools>=65,<81
+wheel
+
+blobfile==3.1.0
+einops==0.8.0
+gdown==5.2.0
+geopandas==1.0.1
+GitPython==3.1.44
+matplotlib==3.10.0
+mpi4py==4.1.0
+networkx==3.4.2
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pandas==2.2.3
+Pillow==10.3.0
+python-dotenv==1.1.1
+scikit-sparse==0.4.16
+scipy==1.15.1
+shapely==2.1.0
+tensorboard==2.19.0
+tqdm==4.67.1
+
+# Theseus dependencies are installed here so --rebuild can use --no-deps
+# without replacing PyTorch or the rest of the environment.
+pybind11>=2.7.1
+pytest>=6.2.1
+semantic-version==2.10.0
+torchkin==0.1.1
+torchlie==0.1.0

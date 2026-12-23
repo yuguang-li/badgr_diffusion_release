@@ -1,0 +1,118 @@
+# FloorPlan60K training and ZInD evaluation. Use --local for your own checkpoints.
+
+# Data and checkpoints
+ZILLOW_PROCESSED_DIR = "datasets/zillow"
+WEIGHT_PATH = "ckpts/fp60k_1k_ema.pt"
+TEST_PLAIN_WEIGHTS = "ckpts/fp60k_1k_plain_ema.pt"
+
+# Inference
+TEST_DATASET = "zind"
+TEST_INPUTS = "outputs/benchmark/zind_d2_v2.zip"
+TEST_PREDICTIONS = "outputs/benchmark/zind_predictions"
+TEST_MODE = "badgr"  # badgr, ba-only or no-ba
+TEST_DEVICE = None  # None selects CUDA when available, otherwise CPU.
+TEST_BATCH = 4
+TEST_SEED = 0
+TEST_LIMIT = None  # None runs all floors. A positive limit creates a separate smoke run.
+TEST_PREVIEW_COUNT = 1  # Number of floors to draw during inference and scoring.
+
+# Evaluation
+TEST_SOURCE = "references/zind"
+TEST_EXCLUDE = "references/zind_eval_invalid.txt"
+TEST_INCLUDE_FRONT_DOOR = False
+TEST_INITIAL = False  # Set to True to score the starting geometry.
+TEST_WORKERS = 4
+
+# Training data
+TRAIN_DATASET = "zillow"
+TRAIN_SET_NAME = "train"
+TRAIN_TARGET_SET = 8
+
+# Training and checkpoints
+TRAIN_BATCH_SIZE = 1
+TRAIN_MICROBATCH = -1
+TRAIN_MAX_STEPS = None  # None trains until stopped.
+TRAIN_RESUME_CHECKPOINT = ""
+TRAIN_LOG_INTERVAL = 10
+TRAIN_PREVIEW_INTERVAL = 1000  # Includes step zero. Set to 0 to disable.
+TRAIN_SAVE_INTERVAL = 3000
+TRAIN_EMA_RATE = "0.9999"
+TRAIN_USE_FP16 = False
+TRAIN_FP16_SCALE_GROWTH = 0.001
+TRAIN_USE_CHECKPOINT = False
+
+# Optimizer
+TRAIN_LR = 0.00015
+TRAIN_WEIGHT_DECAY = 0.0
+TRAIN_LR_ANNEAL_STEPS = 0
+TRAIN_LR_RATE_REDUCTION = 0.1
+TRAIN_LR_RATE_REDUCTION_STEPS = 60000
+
+# Diffusion
+MODEL_DIFFUSION_STEPS = 1000
+MODEL_LEARN_SIGMA = False
+TRAIN_NOISE_SCHEDULE = "cosine"
+TRAIN_SCHEDULE_SAMPLER = "loss-second-moment"
+TRAIN_SAMPLER_FIRST_N = 20
+TRAIN_TIMESTEP_RESPACING = ""
+TRAIN_USE_KL = False
+TRAIN_PREDICT_XSTART = False
+TRAIN_RESCALE_TIMESTEPS = False
+TRAIN_RESCALE_LEARNED_SIGMAS = False
+TRAIN_OTHER_LOSS_TYPES = ["l2", "reproj"]
+
+# Model
+MODEL_VARIANT = "atlanta"
+MODEL_INPUT_CHANNELS = 18
+MODEL_CONDITION_CHANNELS = 153
+MODEL_CONDITION_PANO_CHANNELS = 34
+MODEL_OUT_CHANNELS = 2
+MODEL_NUM_CHANNELS = 1024
+MODEL_USE_UNET = False
+MODEL_BINARY = False
+MODEL_EXPAND_PTS = False
+MODEL_MANH_EDGES = True
+MODEL_NO_POSE = False
+
+# Layout
+MODEL_NUM_COORDS = 16
+MODEL_N_MAX_VERTEX = 300
+MODEL_N_MAX_PANO = 30
+MODEL_N_MAX_CORNER_PER_ROOM = 64
+MODEL_N_MAX_ROOM = 64
+MODEL_SCALE_BUFFER = 0.2
+MODEL_PREFIX = ""
+
+# Bundle adjustment
+BA_N_MAX_VERTEX = 300
+BA_N_MAX_PANO = 30
+BA_IMG_SIZE = [256, 512]
+BA_N_MINI_BATCH_SIZE = 1
+BA_DROPOUT = 0.0
+BA_PANO_WEIGHT = 1.0
+BA_REPROJ_WEIGHT = 100.0
+
+# Data augmentation
+TRAIN_AUGMENT_ROTATION = "manh"
+TRAIN_AUGMENT_CENTER = "all_panos"
+TRAIN_AUGMENT_SHIFT = ["all", 0.4]
+TRAIN_AUGMENT_SCALE = [1.0, 0.1]
+TRAIN_SCALE_NORMALIZATION = True
+TRAIN_DW_2CORNER = True
+
+# Renderer
+SIM_NOISE_RATIO = 0.0
+SIM_NOISE_MEAN = 0.0
+SIM_NOISE_STD = 0.016
+SIM_DEPTH_THRESH = 4
+SIM_CAMERA_HEIGHT = None
+SIM_N_LINE_SAMPLE = 1500
+SIM_N_MINI_BATCH_SIZE = 1
+
+# Panorama masking
+SIM_ENABLE_RENDER_DROPOUT = False
+SIM_DROPOUT_SMALL_RATE = 0.2
+SIM_DROPOUT_LARGE_RATE = 0.05
+SIM_DROPOUT_SMALL_SIZE_MIN = 0
+SIM_DROPOUT_SMALL_SIZE_MAX = 0
+SIM_DROPOUT_INVALID_WALL_NOISE_MAX = 10.0

@@ -1,0 +1,104 @@
+# Released Manhattan RPLAN model (125k). Inference and evaluation only.
+
+# Checkpoints
+WEIGHT_PATH = "ckpts/rplan_ema_125k.pt"
+TEST_PLAIN_WEIGHTS = "ckpts/rplan_512_plain_ema.pt"
+
+# Inference
+TEST_DATASET = "rplan"
+TEST_INPUTS = "outputs/benchmark/rplan_d2_v2.zip"
+TEST_PREDICTIONS = "outputs/benchmark/rplan_predictions"
+TEST_MODE = "badgr"  # badgr, ba-only or no-ba
+TEST_DEVICE = None  # None selects CUDA when available, otherwise CPU.
+TEST_BATCH = 8
+TEST_SEED = 0
+TEST_LIMIT = None  # None runs all floors. A positive limit creates a separate smoke run.
+TEST_PREVIEW_COUNT = 1  # Number of floors to draw during inference and scoring.
+
+# Evaluation
+TEST_SOURCE = "references/rplan"
+TEST_EXCLUDE = None
+TEST_INCLUDE_FRONT_DOOR = True
+TEST_INITIAL = False  # Set to True to score the starting geometry.
+TEST_WORKERS = 4
+
+# Training data
+TRAIN_SET_NAME = ""
+TRAIN_TARGET_SET = -1
+
+# Training and checkpoints
+TRAIN_BATCH_SIZE = 60
+TRAIN_MICROBATCH = -1
+TRAIN_RESUME_CHECKPOINT = ""
+TRAIN_LOG_INTERVAL = 10
+TRAIN_SAVE_INTERVAL = 5000
+TRAIN_EMA_RATE = "0.9999"
+TRAIN_USE_FP16 = False
+TRAIN_FP16_SCALE_GROWTH = 0.001
+TRAIN_USE_CHECKPOINT = False
+
+# Optimizer
+TRAIN_LR = 0.0001
+TRAIN_WEIGHT_DECAY = 0.0
+TRAIN_LR_ANNEAL_STEPS = 0
+TRAIN_LR_RATE_REDUCTION = 0.2
+TRAIN_LR_RATE_REDUCTION_STEPS = 100000
+
+# Diffusion
+MODEL_DIFFUSION_STEPS = 1000
+MODEL_LEARN_SIGMA = False
+TRAIN_NOISE_SCHEDULE = "cosine"
+TRAIN_SCHEDULE_SAMPLER = "loss-second-moment"
+TRAIN_SAMPLER_FIRST_N = 100
+TRAIN_TIMESTEP_RESPACING = ""
+TRAIN_USE_KL = False
+TRAIN_PREDICT_XSTART = False
+TRAIN_RESCALE_TIMESTEPS = False
+TRAIN_RESCALE_LEARNED_SIGMAS = False
+TRAIN_OTHER_LOSS_TYPES = ["l2", "reproj"]
+
+# Model
+MODEL_VARIANT = "manh"
+MODEL_INPUT_CHANNELS = 18
+MODEL_CONDITION_CHANNELS = 89
+MODEL_CONDITION_PANO_CHANNELS = 19
+MODEL_OUT_CHANNELS = 2
+MODEL_NUM_CHANNELS = 1024
+MODEL_USE_UNET = False
+MODEL_BINARY = False
+MODEL_EXPAND_PTS = False
+MODEL_MANH_EDGES = True
+MODEL_NO_POSE = False
+
+# Layout
+MODEL_NUM_COORDS = 16
+MODEL_N_MAX_VERTEX = 100
+MODEL_N_MAX_PANO = 15
+MODEL_N_MAX_CORNER_PER_ROOM = 32
+MODEL_N_MAX_ROOM = 32
+
+# Bundle adjustment
+BA_N_MAX_VERTEX = 100
+BA_N_MAX_PANO = 15
+BA_IMG_SIZE = [256, 512]
+BA_N_MINI_BATCH_SIZE = 12
+BA_DROPOUT = 0.0
+BA_PANO_WEIGHT = 1.0
+BA_REPROJ_WEIGHT = 100.0
+
+# Data augmentation
+TRAIN_AUGMENT_ROTATION = "manh"
+TRAIN_AUGMENT_CENTER = "all_panos"
+TRAIN_AUGMENT_SHIFT = ["all", 0.4]
+TRAIN_AUGMENT_SCALE = [1.0, 0.1]
+TRAIN_SCALE_NORMALIZATION = True
+TRAIN_DW_2CORNER = True
+
+# Renderer
+SIM_NOISE_RATIO = 0.0
+SIM_NOISE_MEAN = 0.0
+SIM_NOISE_STD = 0.016
+SIM_DEPTH_THRESH = 4
+SIM_CAMERA_HEIGHT = None
+SIM_N_LINE_SAMPLE = 1500
+SIM_N_MINI_BATCH_SIZE = 20
