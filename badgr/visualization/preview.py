@@ -5,7 +5,7 @@ from badgr.model.inputs import decode_polygons
 from badgr.visualization.floorplan import plot_rooms_cvpr
 
 
-def save_comparison(path, polygon_classes, vertex_counts, panels):
+def save_comparison(path, polygon_classes, vertex_counts, panels, *, captions=None):
     """Render named (vertices, camera positions) pairs with shared spatial limits."""
     figure = Figure(figsize=(8 * len(panels), 8), layout="compressed")
     axes = figure.subplots(1, len(panels), sharex=True, sharey=True, squeeze=False)[0]
@@ -17,7 +17,12 @@ def save_comparison(path, polygon_classes, vertex_counts, panels):
             rooms.append(dict(type=int(room_type), vertices=vertices[start:end]))
             start = end
         plot_rooms_cvpr(ax, rooms, cameras)
-        ax.set_title(title, fontsize=16, pad=8)
+        if captions is None:
+            ax.set_title(title, fontsize=16, pad=8)
+        else:
+            ax.set_title(title, fontsize=23, weight="semibold", pad=26)
+            ax.text(.5, 1, captions[title], transform=ax.transAxes, ha="center", va="bottom",
+                    fontsize=17, color="#435269")
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=200, bbox_inches="tight", pad_inches=0.06)
 

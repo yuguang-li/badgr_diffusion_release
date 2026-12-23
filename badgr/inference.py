@@ -104,10 +104,13 @@ def infer(config, *, demo=False):
     dataset = test["dataset"]
     out, _ = benchmark_outputs(test, demo=demo)
     if demo:
-        from badgr.demo import room, save_preview
+        from badgr.demo import load_demo, save_preview
 
-        sample_floors(config, [Floor("demo", 0, room)], out, batch=1)
-        save_preview(out, CAPACITY[dataset][0])
+        floor, reference = load_demo(dataset)
+        print("ZInD 0629, floor 2 with 10 panoramas" if dataset == "zind"
+              else "RPLAN synthetic apartment with 8 rooms and 15 cameras")
+        sample_floors(config, [Floor("demo", 0, lambda: floor)], out, batch=1)
+        save_preview(out, dataset, floor, reference)
     else:
         inputs = benchmark_inputs(dataset, test["inputs"])
         with input_floors(inputs, dataset) as floors:

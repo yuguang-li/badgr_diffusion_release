@@ -1,4 +1,4 @@
-"""Refine benchmark floors or try a synthetic room using a BADGR config."""
+"""Refine benchmark floors or run the demo for a BADGR config."""
 import argparse
 from pathlib import Path
 import sys
@@ -14,7 +14,8 @@ def main():
     parser.add_argument("--config", type=Path, required=True, help="Model config, e.g. model_configs/config_rplan_512.py")
     parser.add_argument("--local", nargs="?", const="latest", metavar="CHECKPOINT",
                         help="Use this config's latest EMA or a specified BADGR checkpoint and save separate predictions")
-    parser.add_argument("--demo", action="store_true", help="Try a synthetic room without benchmark data")
+    parser.add_argument("--demo", action="store_true",
+                        help="Run ZInD tour 0629 (10 panoramas) or the synthetic RPLAN apartment (15 cameras)")
     args = parser.parse_args()
     try:
         config = load_benchmark_config(args.config, local=args.local is not None)
